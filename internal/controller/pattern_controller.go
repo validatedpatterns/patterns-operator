@@ -143,6 +143,12 @@ func (r *PatternReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 
 	r.logger.Info("Reconciling Pattern")
 
+	// CVE-2026-133354: ensure the ValidatingAdmissionPolicy restricting
+	// Pattern CR creation to trusted requesters is in place.
+	if err := reconcileAdmissionPolicy(ctx, r.fullClient, DetectOperatorNamespace()); err != nil {
+		r.logger.Error(err, "failed to reconcile admission policy")
+	}
+
 	// Logger includes name and namespace
 	// Its also wants arguments in pairs, eg.
 	// r.logger.Error(err, fmt.Sprintf("[%s/%s] %s", p.Name, p.ObjectMeta.Namespace, reason))
