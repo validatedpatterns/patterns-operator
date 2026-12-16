@@ -1877,7 +1877,7 @@ var _ = Describe("getCurrentClusterVersion", func() {
 })
 
 var _ = Describe("clusterRegion", func() {
-	It("should return the AWS region", func() {
+	It("should return the AWS region from infrastructure", func() {
 		infra := &configv1.Infrastructure{
 			Status: configv1.InfrastructureStatus{
 				PlatformStatus: &configv1.PlatformStatus{
@@ -1885,10 +1885,10 @@ var _ = Describe("clusterRegion", func() {
 				},
 			},
 		}
-		Expect(clusterRegion(infra)).To(Equal("us-west-2"))
+		Expect(clusterRegion(infra, nil)).To(Equal("us-west-2"))
 	})
 
-	It("should return the GCP region", func() {
+	It("should return the GCP region from infrastructure", func() {
 		infra := &configv1.Infrastructure{
 			Status: configv1.InfrastructureStatus{
 				PlatformStatus: &configv1.PlatformStatus{
@@ -1896,15 +1896,15 @@ var _ = Describe("clusterRegion", func() {
 				},
 			},
 		}
-		Expect(clusterRegion(infra)).To(Equal("us-central1"))
+		Expect(clusterRegion(infra, nil)).To(Equal("us-central1"))
 	})
 
-	It("should return empty string when PlatformStatus is nil", func() {
+	It("should return empty string when PlatformStatus is nil and no kubeClient", func() {
 		infra := &configv1.Infrastructure{}
-		Expect(clusterRegion(infra)).To(Equal(""))
+		Expect(clusterRegion(infra, nil)).To(Equal(""))
 	})
 
-	It("should return empty string for unsupported platforms", func() {
+	It("should fall back to node label for Azure", func() {
 		infra := &configv1.Infrastructure{
 			Status: configv1.InfrastructureStatus{
 				PlatformStatus: &configv1.PlatformStatus{
@@ -1912,7 +1912,43 @@ var _ = Describe("clusterRegion", func() {
 				},
 			},
 		}
-		Expect(clusterRegion(infra)).To(Equal(""))
+		node := &corev1.Node{
+			ObjectMeta: metav1.ObjectMeta{
+				Name:   "node-1",
+				Labels: map[string]string{topologyRegionLabel: "eastus"},
+			},
+		}
+		kubeClient := fake.NewSimpleClientset(node)
+		Expect(clusterRegion(infra, kubeClient)).To(Equal("eastus"))
+	})
+
+	It("should fall back to node label when PlatformStatus is nil", func() {
+		infra := &configv1.Infrastructure{}
+		node := &corev1.Node{
+			ObjectMeta: metav1.ObjectMeta{
+				Name:   "node-1",
+				Labels: map[string]string{topologyRegionLabel: "us-east-1"},
+			},
+		}
+		kubeClient := fake.NewSimpleClientset(node)
+		Expect(clusterRegion(infra, kubeClient)).To(Equal("us-east-1"))
+	})
+
+	It("should return empty when node has no region label", func() {
+		infra := &configv1.Infrastructure{
+			Status: configv1.InfrastructureStatus{
+				PlatformStatus: &configv1.PlatformStatus{
+					Azure: &configv1.AzurePlatformStatus{},
+				},
+			},
+		}
+		node := &corev1.Node{
+			ObjectMeta: metav1.ObjectMeta{
+				Name: "node-1",
+			},
+		}
+		kubeClient := fake.NewSimpleClientset(node)
+		Expect(clusterRegion(infra, kubeClient)).To(Equal(""))
 	})
 })
 
