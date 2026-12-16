@@ -111,7 +111,11 @@ func newFakeReconciler(initObjects ...runtime.Object) *PatternReconciler {
 			},
 		},
 	}
-	clusterInfra := &v1.Infrastructure{ObjectMeta: metav1.ObjectMeta{Name: "cluster"}, Spec: v1.InfrastructureSpec{PlatformSpec: v1.PlatformSpec{Type: "AWS"}}}
+	clusterInfra := &v1.Infrastructure{
+		ObjectMeta: metav1.ObjectMeta{Name: "cluster"},
+		Spec:       v1.InfrastructureSpec{PlatformSpec: v1.PlatformSpec{Type: "AWS"}},
+		Status:     v1.InfrastructureStatus{PlatformStatus: &v1.PlatformStatus{AWS: &v1.AWSPlatformStatus{Region: "us-east-1"}}},
+	}
 	osControlManager := &operatorv1.OpenShiftControllerManager{
 		ObjectMeta: metav1.ObjectMeta{Name: "cluster"},
 		Spec:       operatorv1.OpenShiftControllerManagerSpec{},
@@ -143,6 +147,7 @@ func buildPatternManifest() *api.Pattern {
 		},
 		Status: api.PatternStatus{
 			ClusterPlatform: "AWS",
+			ClusterRegion:   "us-east-1",
 			ClusterVersion:  "1.2.3",
 		},
 	}
@@ -471,6 +476,7 @@ var _ = Describe("pattern controller - applyDefaults", func() {
 		output, err := reconciler.applyDefaults(p)
 		Expect(err).ToNot(HaveOccurred())
 		Expect(output.Status.ClusterPlatform).To(Equal("AWS"))
+		Expect(output.Status.ClusterRegion).To(Equal("us-east-1"))
 		Expect(output.Status.ClusterVersion).To(Equal("4.10"))
 	})
 
@@ -616,6 +622,7 @@ var _ = Describe("pattern controller - buildPatternManifest helpers", func() {
 	It("should set the cluster platform status", func() {
 		p := buildPatternManifest()
 		Expect(p.Status.ClusterPlatform).To(Equal("AWS"))
+		Expect(p.Status.ClusterRegion).To(Equal("us-east-1"))
 		Expect(p.Status.ClusterVersion).To(Equal("1.2.3"))
 	})
 })

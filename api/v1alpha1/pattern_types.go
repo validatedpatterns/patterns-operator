@@ -198,6 +198,8 @@ type PatternStatus struct {
 	// +operator-sdk:csv:customresourcedefinitions:type=status
 	ClusterPlatform string `json:"clusterPlatform,omitempty"`
 	// +operator-sdk:csv:customresourcedefinitions:type=status
+	ClusterRegion string `json:"clusterRegion,omitempty"`
+	// +operator-sdk:csv:customresourcedefinitions:type=status
 	ClusterVersion string `json:"clusterVersion,omitempty"`
 	// +operator-sdk:csv:customerresourcedefinitions:type=conditions
 	Conditions []PatternCondition `json:"conditions,omitempty"`

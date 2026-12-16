@@ -160,6 +160,20 @@ func getCurrentClusterVersion(clusterversion *configv1.ClusterVersion) (*semver.
 	return parseAndReturnVersion(clusterversion.Status.Desired.Version)
 }
 
+func clusterRegion(infra *configv1.Infrastructure) string {
+	if infra.Status.PlatformStatus == nil {
+		return ""
+	}
+	switch {
+	case infra.Status.PlatformStatus.AWS != nil:
+		return infra.Status.PlatformStatus.AWS.Region
+	case infra.Status.PlatformStatus.GCP != nil:
+		return infra.Status.PlatformStatus.GCP.Region
+	default:
+		return ""
+	}
+}
+
 func parseAndReturnVersion(versionStr string) (*semver.Version, error) {
 	s, err := semver.NewVersion(versionStr)
 	if err != nil {

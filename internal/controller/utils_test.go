@@ -1876,6 +1876,46 @@ var _ = Describe("getCurrentClusterVersion", func() {
 	})
 })
 
+var _ = Describe("clusterRegion", func() {
+	It("should return the AWS region", func() {
+		infra := &configv1.Infrastructure{
+			Status: configv1.InfrastructureStatus{
+				PlatformStatus: &configv1.PlatformStatus{
+					AWS: &configv1.AWSPlatformStatus{Region: "us-west-2"},
+				},
+			},
+		}
+		Expect(clusterRegion(infra)).To(Equal("us-west-2"))
+	})
+
+	It("should return the GCP region", func() {
+		infra := &configv1.Infrastructure{
+			Status: configv1.InfrastructureStatus{
+				PlatformStatus: &configv1.PlatformStatus{
+					GCP: &configv1.GCPPlatformStatus{Region: "us-central1"},
+				},
+			},
+		}
+		Expect(clusterRegion(infra)).To(Equal("us-central1"))
+	})
+
+	It("should return empty string when PlatformStatus is nil", func() {
+		infra := &configv1.Infrastructure{}
+		Expect(clusterRegion(infra)).To(Equal(""))
+	})
+
+	It("should return empty string for unsupported platforms", func() {
+		infra := &configv1.Infrastructure{
+			Status: configv1.InfrastructureStatus{
+				PlatformStatus: &configv1.PlatformStatus{
+					Azure: &configv1.AzurePlatformStatus{},
+				},
+			},
+		}
+		Expect(clusterRegion(infra)).To(Equal(""))
+	})
+})
+
 var _ = Describe("newSecret", func() {
 	It("should create a secret with correct properties", func() {
 		data := map[string][]byte{"key": []byte("value")}

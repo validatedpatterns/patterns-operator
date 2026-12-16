@@ -741,6 +741,10 @@ func newApplicationParameters(p *api.Pattern) []argoapi.HelmParameter {
 			Value: p.Status.ClusterPlatform,
 		},
 		{
+			Name:  "global.clusterRegion",
+			Value: p.Status.ClusterRegion,
+		},
+		{
 			Name:  "global.localClusterName",
 			Value: p.Status.ClusterName,
 		},
