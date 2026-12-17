@@ -10,7 +10,7 @@ GOFLAGS=-mod=vendor
 REGISTRY ?= localhost
 UPLOADREGISTRY ?= quay.io/validatedpatterns
 GOLANGCI_IMG ?= docker.io/golangci/golangci-lint
-GOLANGCI_VERSION ?= 2.15.0
+GOLANGCI_VERSION ?= 2.16.0
 CONTAINER_CLI ?= podman
 
 
