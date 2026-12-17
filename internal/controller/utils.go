@@ -160,6 +160,40 @@ func getCurrentClusterVersion(clusterversion *configv1.ClusterVersion) (*semver.
 	return parseAndReturnVersion(clusterversion.Status.Desired.Version)
 }
 
+func clusterRegionFromInfra(infra *configv1.Infrastructure) string {
+	if infra.Status.PlatformStatus == nil {
+		return ""
+	}
+	switch {
+	case infra.Status.PlatformStatus.AWS != nil:
+		return infra.Status.PlatformStatus.AWS.Region
+	case infra.Status.PlatformStatus.GCP != nil:
+		return infra.Status.PlatformStatus.GCP.Region
+	default:
+		return ""
+	}
+}
+
+const topologyRegionLabel = "topology.kubernetes.io/region"
+
+func clusterRegionFromNode(kubeClient kubernetes.Interface) string {
+	nodes, err := kubeClient.CoreV1().Nodes().List(context.Background(), metav1.ListOptions{Limit: 1})
+	if err != nil || len(nodes.Items) == 0 {
+		return ""
+	}
+	return nodes.Items[0].Labels[topologyRegionLabel]
+}
+
+func clusterRegion(infra *configv1.Infrastructure, kubeClient kubernetes.Interface) string {
+	if region := clusterRegionFromInfra(infra); region != "" {
+		return region
+	}
+	if kubeClient != nil {
+		return clusterRegionFromNode(kubeClient)
+	}
+	return ""
+}
+
 func parseAndReturnVersion(versionStr string) (*semver.Version, error) {
 	s, err := semver.NewVersion(versionStr)
 	if err != nil {

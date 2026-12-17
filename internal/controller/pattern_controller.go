@@ -672,6 +672,7 @@ func (r *PatternReconciler) applyDefaults(input *api.Pattern) (*api.Pattern, err
 		//      type: AWS
 
 		output.Status.ClusterPlatform = string(clusterInfra.Spec.PlatformSpec.Type)
+		output.Status.ClusterRegion = clusterRegion(clusterInfra, r.fullClient)
 	}
 
 	// Cluster Version

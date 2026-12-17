@@ -84,6 +84,7 @@ var _ = Describe("Argo Pattern", func() {
 			},
 			Status: api.PatternStatus{
 				ClusterPlatform:  "AWS",
+				ClusterRegion:    "us-east-1",
 				ClusterVersion:   "4.12",
 				ClusterName:      "barcluster",
 				AppClusterDomain: "apps.hub-cluster.validatedpatterns.io",
@@ -463,6 +464,11 @@ var _ = Describe("Argo Pattern", func() {
 					{
 						Name:        "global.clusterPlatform",
 						Value:       "AWS",
+						ForceString: false,
+					},
+					{
+						Name:        "global.clusterRegion",
+						Value:       "us-east-1",
 						ForceString: false,
 					},
 					{
@@ -1313,6 +1319,7 @@ var _ = Describe("CompareApplication", func() {
 			},
 			Status: api.PatternStatus{
 				ClusterPlatform:  "AWS",
+				ClusterRegion:    "us-east-1",
 				ClusterVersion:   "4.12",
 				ClusterName:      "barcluster",
 				AppClusterDomain: "apps.hub-cluster.validatedpatterns.io",
@@ -1785,6 +1792,7 @@ var _ = Describe("NewApplicationParameters with deletion", func() {
 			},
 			Status: api.PatternStatus{
 				ClusterPlatform:  "AWS",
+				ClusterRegion:    "us-east-1",
 				ClusterVersion:   "4.12",
 				ClusterName:      "barcluster",
 				AppClusterDomain: "apps.hub-cluster.validatedpatterns.io",
@@ -1989,6 +1997,7 @@ var _ = Describe("GetSharedValueFiles", func() {
 			},
 			Status: api.PatternStatus{
 				ClusterPlatform:   "AWS",
+				ClusterRegion:     "us-east-1",
 				ClusterVersion:    "4.12",
 				ClusterName:       "barcluster",
 				AppClusterDomain:  "apps.hub.example.com",
@@ -2059,6 +2068,7 @@ var _ = Describe("CountVPApplications", func() {
 			},
 			Status: api.PatternStatus{
 				ClusterPlatform:   "AWS",
+				ClusterRegion:     "us-east-1",
 				ClusterVersion:    "4.12",
 				ClusterName:       "barcluster",
 				AppClusterDomain:  "apps.hub.example.com",
@@ -2269,6 +2279,7 @@ var _ = Describe("newArgoGiteaApplication", func() {
 			Status: api.PatternStatus{
 				AppClusterDomain: "apps.example.com",
 				ClusterPlatform:  "AWS",
+				ClusterRegion:    "us-east-1",
 				ClusterVersion:   "4.14.0",
 			},
 		}
