@@ -178,6 +178,8 @@ spec:
         path: clusterName
       - displayName: Cluster Platform
         path: clusterPlatform
+      - displayName: Cluster Region
+        path: clusterRegion
       - displayName: Cluster Version
         path: clusterVersion
       - description: "DeletionPhase tracks the current phase of pattern deletion\nValues:
