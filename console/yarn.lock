@@ -1231,9 +1231,9 @@
     csstype "^3.2.2"
 
 "@types/react@^17.0.37":
-  version "17.0.94"
-  resolved "https://registry.yarnpkg.com/@types/react/-/react-17.0.94.tgz#62b24b4f7614f2bd3cc9f2bc7509c6a6e1606185"
-  integrity sha512-TQlmXBtYaxrixGTQOiNFRNgG3eyj8H7St/YtrcHChMHy5WT81Rt8WMfMhXoFez3UG/YTNXckvhmAKBcmlEyOlQ==
+  version "17.0.95"
+  resolved "https://registry.yarnpkg.com/@types/react/-/react-17.0.95.tgz#b5f1f62b277797e04fe32f82925e3f7bfbc15b9e"
+  integrity sha512-En4TQ6MYrHTxaaSg+T9Bn0pUvkff2jDVDqgabZNhNDSZm3qlNBJNUTjiUOK+LqR6j00c/OdXqWcPp4RIYKHKtg==
   dependencies:
     "@types/prop-types" "*"
     "@types/scheduler" "^0.16"
