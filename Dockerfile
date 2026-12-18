@@ -1,4 +1,4 @@
-ARG GO_VERSION=1.26.5
+ARG GO_VERSION=1.27.5-1797545153
 FROM registry.access.redhat.com/ubi9/go-toolset:${GO_VERSION} AS builder
 ARG GOARCH=amd64
 
