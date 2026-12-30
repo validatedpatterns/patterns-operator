@@ -10,8 +10,8 @@ cyphar.com/go-pathrs
 cyphar.com/go-pathrs/internal/fdutils
 cyphar.com/go-pathrs/internal/libpathrs
 cyphar.com/go-pathrs/procfs
-# dario.cat/mergo v1.0.2
-## explicit; go 1.13
+# dario.cat/mergo v1.1.0
+## explicit; go 1.18
 dario.cat/mergo
 # github.com/42wim/httpsig v1.2.4
 ## explicit; go 1.25.0
